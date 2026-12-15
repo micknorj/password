@@ -1,0 +1,34 @@
+#length { appearance: textfield; }
+#length::-webkit-inner-spin-button, #length::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.toolbar-info, .output-info { display: grid; gap: var(--space); }
+.toolbar-actions, .item {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+.toolbar-hint, .output-hint, .copied-label { font-size: var(--support); color: var(--muted); }
+.row-copy label { font-weight: 600; }
+.input { width: 8rem; text-align: right; }
+.symbol-option { grid-column: 1 / -1; display: grid; gap: .75rem; }
+.symbol-input, .password { font-family: ui-monospace, Consolas, monospace; }
+.settings-body .section + .section { margin-top: 1rem; }
+.settings-body .section-heading { margin-bottom: .5rem; }
+.settings-body .select-control { min-height: 4.5rem; padding: .5rem; }
+.option-row { margin-top: .5rem; }
+@media (max-width: 980px) {
+  .tool-panels .output-panel > .output { max-height: 22rem; overflow: auto; }
+}
+.actions .btn { width: 100%; }
+.toolbar-actions { margin-left: auto; }
+.item {
+  width: 100%;
+  padding: .75rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  text-align: left;
+}
+.password { flex: 1; min-width: 0; }
+.item:not(.copied) .copied-label { visibility: hidden; }
+.empty { min-height: 100%; }

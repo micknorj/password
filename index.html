@@ -1,26 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self';img-src 'self' data: blob:;connect-src 'none';object-src 'none';base-uri 'none';form-action 'none'">
 <title>Password Generator · Mick's Tools</title>
 
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="../design/src/base.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="../design/src/tools.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="./src/style.css">
 </head>
 
-<body>
-<div class="page">
-<main class="app">
-<header class="header">
-  <div class="header-copy"><h1>Password Generator</h1></div>
-  <button id="appearance" class="appearance" type="button">Appearance · System</button>
+<body class="tools">
+<main class="tool-panels">
+<header class="tool-header">
+  <h1>Password Generator</h1>
+  <button class="about-open" type="button" aria-label="About Password Generator" aria-haspopup="dialog">ⓘ</button>
 </header>
 
 <section class="shell" aria-label="Password generator">
-<form id="generatorForm" class="panel controls">
+<form id="generatorForm" novalidate class="panel controls">
   <div class="toolbar"><div class="toolbar-info"><span class="toolbar-title">Settings</span><span id="poolHint" class="toolbar-hint">—</span></div></div>
 
   <div class="settings-body">
@@ -28,17 +29,17 @@
       <p class="section-heading">Password</p>
 
       <div class="row">
-        <div class="row-copy"><strong>Prefix</strong></div>
+        <div class="row-copy"><label for="prefix">Prefix</label></div>
         <input id="prefix" class="input" type="text" maxlength="16" placeholder="Optional" autocomplete="off" spellcheck="false">
       </div>
 
       <div class="row">
-        <div class="row-copy"><strong>Length</strong><span>4–128 characters</span></div>
+        <div class="row-copy"><label for="length">Length</label><span>4–128 characters</span></div>
         <input id="length" class="input" type="number" min="4" max="128" value="24" inputmode="numeric" required>
       </div>
 
       <div class="row">
-        <div class="row-copy"><strong>Quantity</strong><span>1–100 passwords</span></div>
+        <div class="row-copy"><label for="quantity">Quantity</label><span>1–100 passwords</span></div>
         <input id="quantity" class="input" type="number" min="1" max="100" value="15" inputmode="numeric" required>
       </div>
     </section>
@@ -52,7 +53,7 @@
         <button class="select-control active" type="button" data-option="numbers" aria-pressed="true"><strong>0–9</strong><span>Numbers</span></button>
 
         <div class="symbol-option">
-          <button id="symbolToggle" class="select-control active" type="button" aria-pressed="true" aria-expanded="true" aria-controls="symbolSet">
+          <button id="symbolToggle" data-option="symbols" class="select-control active" type="button" aria-pressed="true" aria-expanded="true" aria-controls="symbolSet">
             <strong>Symbols</strong>
             <span>Custom symbols</span>
           </button>
@@ -60,14 +61,9 @@
         </div>
       </div>
 
-      <input id="uppercase" type="checkbox" checked hidden>
-      <input id="lowercase" type="checkbox" checked hidden>
-      <input id="numbers" type="checkbox" checked hidden>
-      <input id="symbols" type="checkbox" checked hidden>
-
       <div class="row option-row">
-        <div class="row-copy"><strong>Exclude ambiguous</strong><span>Remove I, l, 1, O, 0 and o.</span></div>
-        <label class="switch"><input id="excludeAmbiguous" type="checkbox"><span class="track"></span></label>
+        <div class="row-copy"><label for="excludeAmbiguous">Exclude ambiguous</label><span>Remove I, l, 1, O, 0 and o.</span></div>
+        <label class="switch"><input id="excludeAmbiguous" type="checkbox"></label>
       </div>
     </section>
   </div>
@@ -75,25 +71,35 @@
   <div class="actions"><button type="submit" class="btn primary">Generate passwords</button></div>
 </form>
 
-<section class="panel output-panel" aria-live="polite">
+<section class="panel output-panel">
   <div class="output-toolbar">
-    <div class="output-info"><span class="output-label">Passwords</span><span id="outputHint" class="output-hint">Click any password to copy</span></div>
-    <div class="toolbar-actions">
-      <button id="clearButton" class="btn subtle" type="button" disabled>Clear</button>
-      <button id="copyAllButton" class="btn subtle" type="button" disabled>Copy all</button>
+    <div class="output-info">
+      <span class="output-label" id="outputTitle" aria-live="polite">Passwords</span>
+      <span class="output-hint">Click any password to copy</span>
     </div>
   </div>
-
   <div id="output" class="output"><div class="empty">Generated passwords will appear here.</div></div>
+  <div class="output-actions">
+    <span id="outputHint" role="status" class="output-hint"></span>
+    <div class="toolbar-actions">
+      <button id="clearButton" class="btn subtle" type="button" disabled>Clear</button>
+      <button id="copyAllButton" class="btn" type="button" disabled>Copy all</button>
+    </div>
+  </div>
 </section>
 </section>
 
-<p class="local-note">Passwords and settings stay in your browser and are not collected or sent by this tool. GitHub Pages may process standard connection data.</p>
 </main>
-</div>
+<dialog class="about" aria-label="About Password Generator" closedby="none">
+  <button type="button" class="about-close" aria-label="Close About" autofocus>×</button>
+  <div class="about-copy">
+    <p>Passwords are generated locally with Web Crypto. Your passwords and settings stay in this tab unless you copy them.</p>
+    <p>GitHub Pages serves the site and shared styles and may process connection information.</p>
+    <p>© 2026 micknorj · Mick’s Tools · <a href="https://github.com/micknorj/password" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</dialog>
 
-<footer class="site-credit">© 2026 micknorj · Mick's Tools · <a href="https://github.com/micknorj" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
-
-<script src="./script.js"></script>
+<script src="./src/generator.js"></script>
+<script src="./src/script.js"></script>
 </body>
 </html>
